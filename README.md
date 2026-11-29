@@ -1,8 +1,8 @@
 # Cueline DevTools
 
-Browser DevTools for [Cueline](https://github.com/yukishidzu/cueline). The first milestone is a Firefox/Chrome extension that discovers Cueline pages through Bridge v1, lists registered tours, previews them, and controls steps without touching page code.
+Browser DevTools and Studio for [Cueline](https://github.com/yukishidzu/cueline). The extension discovers Cueline pages through Bridge v1, inspects registered tours, and provides a full config editor with live preview, element picking, tokens, diagnostics, and YAML/JSON import/export.
 
-## Current MVP
+## Extension popup
 
 - Detects `window.__CUELINE_BRIDGE__` on the active tab.
 - Shows registered tours, versions, and step counts.
@@ -13,7 +13,20 @@ Browser DevTools for [Cueline](https://github.com/yukishidzu/cueline). The first
 - Polls state while the popup is open.
 - Explains how to enable the bridge when a page has none.
 
-The extension only works on pages where Cueline is running with `devtools: true`. Production pages without the bridge stay untouched.
+The extension requests access to HTTP(S) pages so the Studio can inspect the selected tab. It only talks to `window.__CUELINE_BRIDGE__`; pages without Cueline stay untouched.
+
+## Studio
+
+- Edit every tour field: id, version, mode, route, locale, labels, and cascading defaults.
+- Edit steps: id, `since`, title, body, target/single/multi target, primary target, per-target padding/radius, media, step overrides, and `when` conditions.
+- Pick elements from the live page with the selector-priority picker (`data-cueline` → `data-testid` → unique id → aria-label → structural path).
+- Insert every supported token: `{{btn}}`, `{{kbd}}`, `{{badge}}`, `{{link}}`, `{{icon}}`, `{{icon-of}}`, `{{el}}`, and inline code.
+- Live preview through `previewConfig`, step navigation, stop, and bridge state polling.
+- Full-text selector diagnostics with match counts.
+- YAML/JSON import and export, schema checks, autosave per target tab, and drafts restored on reopen.
+- Every runtime option is exposed: placement, padding, radius, animation, backdrop, missing target, wait, interaction, overlap, floating, floatingPosition, and draggable.
+
+The Studio runs in a normal extension tab. Open it from the popup with **Open Studio**. The extension requests HTTP(S) host access so the Studio can inspect the selected tab; it only calls `window.__CUELINE_BRIDGE__`.
 
 ## Requirements
 
@@ -59,11 +72,12 @@ Permanent distribution requires signing through AMO or a Developer Edition/Night
 
 ## Status
 
-This is the first Bridge v1 slice of the planned `cueline-devtools` repository:
+Current repository layout:
 
-- `entrypoints/popup` — current WXT extension popup.
-- Future `packages/studio-ui` — shared picker, token tools, YAML editor, selector diagnostics.
-- Future Studio features: element picker, multi-target selection, `when` editor, icon eyedropper, YAML/JSON export, diagnostics.
+- `entrypoints/popup` — Bridge inspector and Studio launcher.
+- `entrypoints/studio` — full visual Studio.
+- `entrypoints/studio` — full visual Studio.
+- Future `packages/studio-ui` — extract the shared Studio UI for the extension and the optional in-page devtools package.
 
 ## License
 
