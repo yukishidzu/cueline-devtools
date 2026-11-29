@@ -47,17 +47,15 @@ pnpm zip:firefox     # distributable zip
 
 ## Temporary Firefox install
 
-Firefox release builds require signed extensions for permanent installation. For local development, load a temporary build into an existing profile:
+Firefox release builds require signed extensions for permanent installation. For local development, load a temporary build into the running browser:
 
-```sh
-pnpm build:firefox
-pnpm exec web-ext run \
-  --source-dir .output/firefox-mv3 \
-  --firefox-profile "$HOME/.mozilla/firefox/2phv3fyh.default-release" \
-  --keep-profile-changes
-```
+1. `pnpm build:firefox`
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Choose **Load Temporary Add-on** and select `.output/firefox-mv3/manifest.json`.
 
-Close the running Firefox instance first; a profile cannot be opened by two processes. The extension stays installed until Firefox exits. Permanent distribution requires signing through AMO or a Developer Edition/Nightly profile with signature enforcement disabled.
+The extension stays installed until Firefox exits and can be pinned from the extensions menu. `web-ext run` also works, but with a **named non-default profile**; it intentionally refuses `--keep-profile-changes` on the default profile and otherwise runs a copy.
+
+Permanent distribution requires signing through AMO or a Developer Edition/Nightly profile with signature enforcement disabled.
 
 ## Status
 
