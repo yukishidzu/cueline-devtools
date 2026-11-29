@@ -190,3 +190,15 @@ footer {
   text-align: left;
 }
 .error { border-color: #613b46; color: #f38ba8; }
+
+.wide { width: 100%; padding: 9px 12px; }
+
+.studio-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #a9b8ed;
+  font-size: 10px;
+}
+
+.studio-link:hover { text-decoration: underline; }

@@ -121,6 +121,7 @@ function render(): void {
   devtools: true,
 });</pre>
           <button class="primary" data-action="refresh">Check again</button>
+          <button class="ghost wide" data-action="studio">Open Studio</button>
         </section>
       </div>`;
     return;
@@ -186,7 +187,7 @@ function render(): void {
         <p class="hint">${snapshot.metadata.contextSchema.length} schema keys · ${snapshot.metadata.registeredActions.length} actions</p>
       </section>
 
-      <footer><span>Bridge v${snapshot.protocolVersion}</span><span>Preview is ephemeral</span></footer>
+      <footer><span>Bridge v${snapshot.protocolVersion}</span><button class="studio-link" data-action="studio">Open Studio →</button></footer>
     </div>`;
 }
 
@@ -220,6 +221,15 @@ app.addEventListener('click', (event) => {
   const action = target.dataset.action;
   if (action === 'refresh') {
     void refresh();
+    return;
+  }
+  if (action === 'studio') {
+    void (async () => {
+      const tabId = await activeTabId();
+      if (tabId === null) return;
+      await browser.tabs.create({ url: browser.runtime.getURL(`/studio.html?tab=${tabId}`) });
+      window.close();
+    })();
     return;
   }
   const tabPromise = activeTabId();
