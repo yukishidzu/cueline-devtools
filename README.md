@@ -61,7 +61,7 @@ Permanent distribution requires signing through AMO or a Developer Edition/Night
 
 This is the first Bridge v1 slice of the planned `cueline-devtools` repository:
 
-- `apps/extension` — current WXT popup.
+- `entrypoints/popup` — current WXT extension popup.
 - Future `packages/studio-ui` — shared picker, token tools, YAML editor, selector diagnostics.
 - Future Studio features: element picker, multi-target selection, `when` editor, icon eyedropper, YAML/JSON export, diagnostics.
 
